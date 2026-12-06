@@ -12,8 +12,7 @@ namespace FamilyIslandHelper.Api.Models.Abstract
 		/// Gets the identifier of the building. It is used to find the building (see <c>BuildingHelper.CreateBuilding</c>)
 		/// and it is the name of the picture of the building.
 		/// </summary>
-		[ExcludeFromCodeCoverage]
-		public virtual string Id => GetType().Name;
+		public abstract string Id { get; }
 
 		/// <summary>
 		/// Gets the display name of the building (in Russian).
