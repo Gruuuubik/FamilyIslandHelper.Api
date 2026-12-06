@@ -3,7 +3,7 @@ using Xunit;
 
 namespace FamilyIslandHelper.Api.UnitTests
 {
-	public class BuildingHelperTests : BaseTest
+	public class BuildingHelperTests
 	{
 		private BuildingHelper buildingHelper;
 

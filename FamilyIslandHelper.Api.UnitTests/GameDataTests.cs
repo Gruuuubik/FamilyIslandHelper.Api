@@ -7,7 +7,7 @@ namespace FamilyIslandHelper.Api.UnitTests
 	/// <summary>
 	/// Tests of the game data (JSON files in the Data_v2 folder) and of the rules the data is validated by.
 	/// </summary>
-	public class GameDataTests : BaseTest
+	public class GameDataTests
 	{
 		private const string ValidResources = @"[
 			{ ""id"": ""Wood"", ""name"": ""Дерево"", ""energyCost"": 4 },

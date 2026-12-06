@@ -4,7 +4,7 @@ using Xunit;
 
 namespace FamilyIslandHelper.Api.UnitTests
 {
-	public class ProducibleItemTests : BaseTest
+	public class ProducibleItemTests
 	{
 		private static readonly ItemHelper ItemHelper = new ItemHelper(ApiVersion.v2);
 
