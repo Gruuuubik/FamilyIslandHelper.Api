@@ -38,9 +38,6 @@ jobs:
     - name: 🔨 Build
       run: dotnet build --configuration ${{ matrix.configuration }} --no-restore
 
-    - name: 🛠️ Install dotnet-coverage
-      run: dotnet tool install -g dotnet-coverage
-
     - name: 🔨 Execute unit tests
       run: dotnet test --configuration ${{ matrix.configuration }} --no-build --no-restore --verbosity normal --collect "Code Coverage;Format=cobertura"
 
