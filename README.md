@@ -51,7 +51,7 @@ var info = itemHelper.GetInfoAboutItem("Lace", itemCount: 1, showListOfComponent
 // Шнурок(6 энергии)
 //
 // Components:
-//     Трава(2 энергии) - 3 шт.
+//     Трава: 3 шт. · 6 энергии
 
 // 5. Compare two items by energy
 Console.WriteLine(ItemHelper.CompareItems(itemHelper.FindItemByName("Wattle"), itemHelper.FindItemByName("Rope")));
@@ -138,7 +138,7 @@ Add a line to `Data_v2/resources.json` and the picture `Pictures_v2/Resources/<I
 { "id": "Egg", "name": "Яйцо", "energyCost": 0 }
 ```
 
-`energyCost` is required. A resource with `energyCost` 0 costs no energy and is shown without it.
+`energyCost` is required. A resource with `energyCost` 0 costs no energy: its own description (`ToString`) is just the name, and in the list of components it is shown as `0 энергии`, like on the website.
 
 ### Adding a new building
 

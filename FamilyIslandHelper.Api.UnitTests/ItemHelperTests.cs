@@ -163,7 +163,7 @@ namespace FamilyIslandHelper.Api.UnitTests
 				{
 					"Шнурок(6 энергии)",
 					"",
-					"Components:", "\tТрава(2 энергии) - 3 шт."
+					"Components:", "\tТрава: 3 шт. · 6 энергии"
 				}
 			};
 		}
