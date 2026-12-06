@@ -90,6 +90,7 @@ namespace FamilyIslandHelper.Api.Helpers
 		/// <param name="item1">The first item.</param>
 		/// <param name="item2">The second item.</param>
 		/// <returns>A sentence (in Russian) that tells which item is cheaper or that they cost the same.</returns>
+		/// <exception cref="ArgumentNullException"><paramref name="item1"/> or <paramref name="item2"/> is <see langword="null"/>.</exception>
 		public static string CompareItems(Item item1, Item item2)
 		{
 			return CompareItems(item1, 1, item2, 1);
@@ -103,8 +104,19 @@ namespace FamilyIslandHelper.Api.Helpers
 		/// <param name="item2">The second item.</param>
 		/// <param name="count2">The number of the second items.</param>
 		/// <returns>A sentence (in Russian) that tells which set is cheaper or that they cost the same.</returns>
+		/// <exception cref="ArgumentNullException"><paramref name="item1"/> or <paramref name="item2"/> is <see langword="null"/>.</exception>
 		public static string CompareItems(Item item1, int count1, Item item2, int count2)
 		{
+			if (item1 == null)
+			{
+				throw new ArgumentNullException(nameof(item1));
+			}
+
+			if (item2 == null)
+			{
+				throw new ArgumentNullException(nameof(item2));
+			}
+
 			var cost1 = 0;
 			var cost2 = 0;
 
@@ -154,11 +166,14 @@ namespace FamilyIslandHelper.Api.Helpers
 		/// <param name="itemCount">The number of items.</param>
 		/// <param name="showListOfComponents">Whether to add the tree of components (for items that are produced in buildings).</param>
 		/// <returns>The lines: the name with the total energy cost and, optionally, the components.</returns>
+		/// <exception cref="ArgumentNullException"><paramref name="itemName"/> is <see langword="null"/>.</exception>
+		/// <exception cref="ArgumentException">There is no item or resource with such identifier.</exception>
 		public List<string> GetInfoAboutItem(string itemName, int itemCount, bool showListOfComponents)
 		{
 			var info = new List<string>();
 
-			var item = FindItemByName(itemName);
+			var item = FindItemByName(itemName)
+				?? throw new ArgumentException($"Item or resource '{itemName}' was not found.", nameof(itemName));
 
 			info.Add(item.ToString(itemCount));
 

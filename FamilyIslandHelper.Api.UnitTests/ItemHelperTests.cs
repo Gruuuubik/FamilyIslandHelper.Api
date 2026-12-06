@@ -177,6 +177,36 @@ namespace FamilyIslandHelper.Api.UnitTests
 			Assert.Equal(expectedInfo, actualInfo);
 		}
 
+		[Fact]
+		public void When_GetInfoAboutItemForNotExistedItem_Then_ThrowsException()
+		{
+			var exception = Assert.Throws<ArgumentException>(() => itemHelper.GetInfoAboutItem("Cone123", 1, false));
+
+			Assert.Equal("itemName", exception.ParamName);
+		}
+
+		[Fact]
+		public void When_GetInfoAboutItemWithNullParameter_Then_ThrowsException()
+		{
+			var exception = Assert.Throws<ArgumentNullException>(() => itemHelper.GetInfoAboutItem(null, 1, false));
+
+			Assert.Equal("itemName", exception.ParamName);
+		}
+
+		[Theory]
+		[InlineData(true, "item1")]
+		[InlineData(false, "item2")]
+		public void When_CompareItemsWithNull_Then_ThrowsException(bool firstIsNull, string expectedParamName)
+		{
+			var rope = GetItem("Rope");
+			Item? item1 = firstIsNull ? null : rope;
+			Item? item2 = firstIsNull ? rope : null;
+
+			var exception = Assert.Throws<ArgumentNullException>(() => ItemHelper.CompareItems(item1!, item2!));
+
+			Assert.Equal(expectedParamName, exception.ParamName);
+		}
+
 		[Theory]
 		[InlineData("Loom", "Lace", new[] { "Pictures_v2", "Items", "Loom", "Lace.png" })]
 		public void When_GetBuildingImagePathByName_Then_ReturnCorrectValue(string buildingName, string itemName, string[] expectedPath)
