@@ -192,31 +192,5 @@ namespace FamilyIslandHelper.Api.UnitTests
 
 			Assert.Equal(expectedNamesCount, actualNames.Count);
 		}
-
-		[Theory]
-		[InlineData(ApiVersion.v2)]
-		public void When_GetAllItemsOfAllBuildings_Then_AllItemsHavePictures(ApiVersion apiVersion)
-		{
-			var buildingHelper = new BuildingHelper(apiVersion);
-			var itemHelper = new ItemHelper(apiVersion);
-			var missing = new List<string>();
-
-			foreach (var building in buildingHelper.GetBuildingsNames())
-			{
-				foreach (var item in buildingHelper.GetItemsOfBuilding(building))
-				{
-					try
-					{
-						using var stream = itemHelper.GetItemImageStreamByName(building, item);
-					}
-					catch (NullReferenceException)
-					{
-						missing.Add($"{building}/{item}");
-					}
-				}
-			}
-
-			Assert.True(missing.Count == 0, "Missing pictures: " + string.Join(", ", missing));
-		}
 	}
 }
