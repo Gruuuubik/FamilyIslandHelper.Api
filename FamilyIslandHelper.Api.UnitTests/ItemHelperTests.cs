@@ -25,7 +25,9 @@ namespace FamilyIslandHelper.Api.UnitTests
 
 			foreach (var resourceName in actualResourcesNames)
 			{
-				Assert.NotNull(itemHelper.GetResourceImageByName(resourceName));
+				using var stream = itemHelper.GetResourceImageStreamByName(resourceName);
+
+				Assert.True(stream.Length > 0, $"The picture of '{resourceName}' is empty.");
 			}
 		}
 

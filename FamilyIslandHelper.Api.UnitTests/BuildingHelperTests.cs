@@ -69,8 +69,9 @@ namespace FamilyIslandHelper.Api.UnitTests
 
 			foreach (var buildingName in buildingsNames)
 			{
-				Console.WriteLine($"Checking picture for building: {buildingName}");
-				Assert.NotNull(buildingHelper.GetBuildingImageByName(buildingName));
+				using var stream = buildingHelper.GetBuildingImageStreamByName(buildingName);
+
+				Assert.True(stream.Length > 0, $"The picture of '{buildingName}' is empty.");
 			}
 		}
 
@@ -92,17 +93,18 @@ namespace FamilyIslandHelper.Api.UnitTests
 			Assert.Equal(expected, actual);
 		}
 
-#if WINDOWS
 		[Theory]
 		[InlineData(ApiVersion.v2, "Knocker")]
-		public void When_GetBuildingImageByName_Then_ReturnCorrectValue(ApiVersion apiVersion, string buildingName)
+		public void When_GetBuildingImageStreamByName_Then_ReturnPng(ApiVersion apiVersion, string buildingName)
 		{
 			buildingHelper = new BuildingHelper(apiVersion);
+			var pngSignature = new byte[] { 0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A };
 
-			var actualImage = buildingHelper.GetBuildingImageByName(buildingName);
+			using var stream = buildingHelper.GetBuildingImageStreamByName(buildingName);
+			var actualHeader = new byte[pngSignature.Length];
+			stream.ReadExactly(actualHeader);
 
-			Assert.Equal(System.Drawing.Imaging.ImageFormat.Png, actualImage.RawFormat);
+			Assert.Equal(pngSignature, actualHeader);
 		}
-#endif
 	}
 }

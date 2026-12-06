@@ -2,7 +2,6 @@
 using FamilyIslandHelper.Api.Models.Abstract;
 using System;
 using System.Collections.Generic;
-using System.Drawing;
 using System.IO;
 using System.Linq;
 
@@ -80,20 +79,6 @@ namespace FamilyIslandHelper.Api.Helpers
 			var building = CreateBuilding(buildingName);
 
 			return building.Items.Select(i => i.Id).ToList();
-		}
-
-		/// <summary>
-		/// Gets the picture of a building.
-		/// </summary>
-		/// <remarks>
-		/// Uses System.Drawing.Common, so on .NET 6 and later it works on Windows only. Use <see cref="GetBuildingImageStreamByName(string)"/> to get the raw PNG.
-		/// </remarks>
-		/// <param name="buildingName">The identifier of the building.</param>
-		/// <returns>The picture.</returns>
-		/// <exception cref="FileNotFoundException">There is no such picture in the assembly.</exception>
-		public Image GetBuildingImageByName(string buildingName)
-		{
-			return Image.FromStream(GetBuildingImageStreamByName(buildingName));
 		}
 
 		/// <summary>

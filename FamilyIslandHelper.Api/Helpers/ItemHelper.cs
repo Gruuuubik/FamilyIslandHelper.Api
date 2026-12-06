@@ -1,7 +1,6 @@
 ﻿using FamilyIslandHelper.Api.Models.Abstract;
 using System;
 using System.Collections.Generic;
-using System.Drawing;
 using System.IO;
 using System.Linq;
 
@@ -189,21 +188,6 @@ namespace FamilyIslandHelper.Api.Helpers
 		}
 
 		/// <summary>
-		/// Gets the picture of an item.
-		/// </summary>
-		/// <remarks>
-		/// Uses System.Drawing.Common, so on .NET 6 and later it works on Windows only. Use <see cref="GetItemImageStreamByName(string, string)"/> to get the raw PNG.
-		/// </remarks>
-		/// <param name="buildingName">The identifier of the building that produces the item.</param>
-		/// <param name="itemName">The identifier of the item.</param>
-		/// <returns>The picture.</returns>
-		/// <exception cref="FileNotFoundException">There is no such picture in the assembly.</exception>
-		public Image GetItemImageByName(string buildingName, string itemName)
-		{
-			return Image.FromStream(GetItemImageStreamByName(buildingName, itemName));
-		}
-
-		/// <summary>
 		/// Gets the picture of an item as a PNG stream.
 		/// </summary>
 		/// <param name="buildingName">The identifier of the building that produces the item.</param>
@@ -224,20 +208,6 @@ namespace FamilyIslandHelper.Api.Helpers
 		public List<string> GetResourcesNames()
 		{
 			return Data.Resources.Select(r => r.Id).ToList();
-		}
-
-		/// <summary>
-		/// Gets the picture of a resource.
-		/// </summary>
-		/// <remarks>
-		/// Uses System.Drawing.Common, so on .NET 6 and later it works on Windows only. Use <see cref="GetResourceImageStreamByName(string)"/> to get the raw PNG.
-		/// </remarks>
-		/// <param name="resourceName">The identifier of the resource.</param>
-		/// <returns>The picture.</returns>
-		/// <exception cref="FileNotFoundException">There is no such picture in the assembly.</exception>
-		public Image GetResourceImageByName(string resourceName)
-		{
-			return Image.FromStream(GetResourceImageStreamByName(resourceName));
 		}
 
 		/// <summary>

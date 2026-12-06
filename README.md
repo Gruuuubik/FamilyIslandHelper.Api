@@ -75,7 +75,9 @@ using var resource = itemHelper.GetResourceImageStreamByName("Stone");          
 using var building = buildingHelper.GetBuildingImageStreamByName("Forge");        // MemoryStream
 ```
 
-`Get...ImageByName` methods return `System.Drawing.Image`; on non-Windows platforms prefer the `...ImageStreamByName` methods.
+The library returns raw PNG streams and has no dependency on `System.Drawing`. To get an image in WinForms, WPF or any other UI, create it from the stream, for example `Image.FromStream(stream)` (the stream must stay open while the `Image` is used).
+
+> **Migrating from 2.0.1:** `GetItemImageByName`, `GetResourceImageByName` and `GetBuildingImageByName` were removed in 2.1.0 together with the `System.Drawing.Common` dependency. Use the `...ImageStreamByName` methods instead.
 
 ## Supported versions
 
