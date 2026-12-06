@@ -28,5 +28,24 @@
 		/// <param name="itemCount">The number of items.</param>
 		/// <returns>The name of the item and, when the item has an energy cost, the total cost of <paramref name="itemCount"/> items.</returns>
 		public abstract string ToString(int itemCount);
+
+		/// <summary>
+		/// Gets the energy cost of one unit of the item: the cost of a resource or the total cost of the components
+		/// of an item produced in a building.
+		/// </summary>
+		/// <param name="item">The item.</param>
+		/// <returns>The energy cost of one unit of the item.</returns>
+		internal static int GetEnergyCost(Item item)
+		{
+			switch (item)
+			{
+				case ProducibleItem producibleItem:
+					return producibleItem.ProduceEnergyCost;
+				case ResourceItem resourceItem:
+					return resourceItem.EnergyCost;
+				default:
+					return 0;
+			}
+		}
 	}
 }

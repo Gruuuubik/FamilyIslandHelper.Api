@@ -79,18 +79,5 @@ namespace FamilyIslandHelper.Api.Models.Abstract
 		{
 			return $"{Name}({ProduceEnergyCost} энергии)";
 		}
-
-		private static int GetEnergyCost(Item item)
-		{
-			switch (item)
-			{
-				case ProducibleItem producibleItem:
-					return producibleItem.ProduceEnergyCost;
-				case ResourceItem resourceItem:
-					return resourceItem.EnergyCost;
-				default:
-					return 0;
-			}
-		}
 	}
 }

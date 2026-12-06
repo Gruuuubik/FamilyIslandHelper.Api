@@ -117,29 +117,8 @@ namespace FamilyIslandHelper.Api.Helpers
 				throw new ArgumentNullException(nameof(item2));
 			}
 
-			var cost1 = 0;
-			var cost2 = 0;
-
-			if (item1 is ResourceItem resourceItem1)
-			{
-				cost1 = resourceItem1.EnergyCost;
-			}
-			else if (item1 is ProducibleItem producibleItem1)
-			{
-				cost1 = producibleItem1.ProduceEnergyCost;
-			}
-
-			if (item2 is ResourceItem resourceItem2)
-			{
-				cost2 = resourceItem2.EnergyCost;
-			}
-			else if (item2 is ProducibleItem producibleItem2)
-			{
-				cost2 = producibleItem2.ProduceEnergyCost;
-			}
-
-			cost1 *= count1;
-			cost2 *= count2;
+			var cost1 = Item.GetEnergyCost(item1) * count1;
+			var cost2 = Item.GetEnergyCost(item2) * count2;
 
 			string result;
 
