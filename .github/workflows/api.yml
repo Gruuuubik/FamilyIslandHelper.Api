@@ -14,12 +14,14 @@ env:
 jobs:
   build:
     strategy:
+      fail-fast: false
       matrix:
+        os: [ windows-latest, ubuntu-latest ]
         dotnet-version: [ '10.0.X' ]
         configuration: [Release]
 
-    name: Windows Build
-    runs-on: windows-latest
+    name: Build (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
 
     steps:
     - name: ⤵️ Checkout Source
@@ -39,9 +41,15 @@ jobs:
       run: dotnet build --configuration ${{ matrix.configuration }} --no-restore
 
     - name: 🔨 Execute unit tests
+      if: runner.os != 'Windows'
+      run: dotnet test --configuration ${{ matrix.configuration }} --no-build --no-restore --verbosity normal
+
+    - name: 🔨 Execute unit tests with coverage
+      if: runner.os == 'Windows'
       run: dotnet test --configuration ${{ matrix.configuration }} --no-build --no-restore --verbosity normal --collect "Code Coverage;Format=cobertura"
 
     - name: 💾 ReportGenerator
+      if: runner.os == 'Windows'
       uses: danielpalme/ReportGenerator-GitHub-Action@5.5.12
       with:
         reports: './**/TestResults/**/*.cobertura.xml' # REQUIRED # The coverage reports that should be parsed (separated by semicolon). Globbing is supported.
@@ -61,19 +69,23 @@ jobs:
         toolpath: 'reportgeneratortool' # Default directory for installing the dotnet tool.
 
     - name: 💾 Archive code coverage results
+      if: runner.os == 'Windows'
       uses: actions/upload-artifact@v7
       with:
         name: CoverageReport
         path: '${{ github.workspace }}/coveragereport' # Directory containing files to upload
 
     - name: 💾 Upload coverage into summary
+      if: runner.os == 'Windows'
       run: cat $GITHUB_WORKSPACE/coveragereport/SummaryGithub.md >> $GITHUB_STEP_SUMMARY
       shell: bash
 
     - name: 🛠️ Create nuget package for API
+      if: runner.os == 'Windows'
       run: dotnet pack .\FamilyIslandHelper.Api\FamilyIslandHelper.Api.csproj -c ${{ matrix.configuration }} --no-build -o ${{ env.NuGetDirectory }}
 
     - name: 💾 Archive nuget package with API
+      if: runner.os == 'Windows'
       uses: actions/upload-artifact@v7
       with:
         name: FamilyIslandHelper.Api.nuget
