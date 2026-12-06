@@ -57,7 +57,7 @@ namespace FamilyIslandHelper.Api.Models.Abstract
 			{
 				var totalCount = count * itemCount;
 
-				componentsInfo.Add($"{tabs}{item.Name}: {totalCount} шт. · {GetEnergyCost(item) * totalCount} энергии");
+				componentsInfo.Add($"{tabs}{item.GetComponentInfo(totalCount)}");
 
 				if (item is ProducibleItem producibleItem)
 				{

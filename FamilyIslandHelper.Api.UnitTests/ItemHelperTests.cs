@@ -224,5 +224,15 @@ namespace FamilyIslandHelper.Api.UnitTests
 
 			Assert.Equal(expectedNamesCount, actualNames.Count);
 		}
+
+		[Fact]
+		public void Given_ItemAndCount_When_GetComponentInfo_Then_ReturnNameCountAndTotalEnergy()
+		{
+			var item = itemHelper.FindItemByName(itemHelper.GetResourcesNames()[0]);
+
+			var actual = item.GetComponentInfo(3);
+
+			Assert.Equal($"{item.Name}: 3 шт. · {Item.GetEnergyCost(item) * 3} энергии", actual);
+		}
 	}
 }

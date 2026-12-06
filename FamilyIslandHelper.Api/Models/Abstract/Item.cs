@@ -30,6 +30,16 @@
 		public abstract string ToString(int itemCount);
 
 		/// <summary>
+		/// Gets the text description of the item as a component of a recipe.
+		/// </summary>
+		/// <param name="count">The number of items.</param>
+		/// <returns>The line with the name, the count and the total energy cost, for example <c>Верёвка: 4 шт. · 20 энергии</c>.</returns>
+		public string GetComponentInfo(int count)
+		{
+			return $"{Name}: {count} шт. · {GetEnergyCost(this) * count} энергии";
+		}
+
+		/// <summary>
 		/// Gets the energy cost of one unit of the item: the cost of a resource or the total cost of the components
 		/// of an item produced in a building.
 		/// </summary>
