@@ -1,5 +1,4 @@
 ﻿using FamilyIslandHelper.Api.Helpers;
-using FluentAssertions;
 using Xunit;
 
 namespace FamilyIslandHelper.Api.UnitTests
@@ -71,7 +70,7 @@ namespace FamilyIslandHelper.Api.UnitTests
 			foreach (var buildingName in buildingsNames)
 			{
 				Console.WriteLine($"Checking picture for building: {buildingName}");
-				buildingHelper.GetBuildingImageByName(buildingName).Should().NotBeNull();
+				Assert.NotNull(buildingHelper.GetBuildingImageByName(buildingName));
 			}
 		}
 
@@ -90,7 +89,7 @@ namespace FamilyIslandHelper.Api.UnitTests
 				.Where(n => n.StartsWith(picturesRoot))
 				.ToHashSet();
 
-			actual.Should().BeEquivalentTo(expected);
+			Assert.Equal(expected, actual);
 		}
 
 #if WINDOWS
